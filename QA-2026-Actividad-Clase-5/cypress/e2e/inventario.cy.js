@@ -1,0 +1,35 @@
+describe('Inventario - Sauce Demo', () => {
+
+    beforeEach (() => {
+        cy.visit('https://www.saucedemo.com/')
+        cy.get('[data-test="username"]').type('standard_user')
+        cy.get('[data-test="password"]').type('secret_sauce')
+        cy.get('[data-test="login-button"]').click()   
+        
+        cy.url().should('include', '/inventory.html')
+    })
+
+    it('Verificar cantidad de productos en inventario', () => {
+        cy.get('[data-test="inventory-item-name"]').should('have.length', 6)        
+    })
+
+    it('Ordenar productos por precio (menor a mayor)', () => {
+        cy.get('[data-test="product-sort-container"]').select('lohi')
+        cy.get('[data-test="product-sort-container"]').should('have.value','lohi')
+        cy.get('[data-test="product-sort-container"]').select('Price (low to high)')
+        cy.get('.inventory_item_name').first().should('have.text', 'Sauce Labs Onesie')
+        cy.get('.inventory_item_price').first().should('have.text', '$7.99')
+    })
+
+    it('Ordenar productos por precio (mayor a menor)', () => {
+        cy.get('[data-test="product-sort-container"]').select('hilo')
+        cy.get('[data-test="product-sort-container"]').should('have.value','hilo')
+        cy.get('[data-test="product-sort-container"]').select('Price (high to low)')
+        cy.get('.inventory_item_name').first().should('have.text', 'Sauce Labs Fleece Jacket')
+        cy.get('.inventory_item_price').first().should('have.text', '$49.99')
+    })
+
+
+
+
+})
